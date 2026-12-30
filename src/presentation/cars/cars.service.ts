@@ -179,7 +179,7 @@ export class CarsService {
   async getCarUploadUrlImages(id: string, dto: UploadFilesDto) {
     const uploadResponse =
       await this.storageBucketService.getPresignedUrlUpload(
-        Constants.carsBucket,
+        Constants.carcentricBucket,
         dto.files,
       );
     return uploadResponse;

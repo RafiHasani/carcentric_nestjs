@@ -5,7 +5,10 @@ export class Constants {
   static readonly PAGE_LIMIT = 12;
   static readonly ASC_SORT = 'asc';
   static readonly DESC_SORT = 'desc';
-  static readonly usersProfileBucket = 'users';
-  static readonly carsBucket = 'cars';
-  static readonly usersDocumentBucket = 'users.documents';
+  static readonly usersProfileBucketPath = 'users';
+  static readonly carsBucketPath = 'cars';
+  static readonly carcentricBucket = 'carcentric';
+
+  static readonly carsBrandsBucketPath = `${Constants.carcentricBucket}/${Constants.carsBucketPath}/brands`;
+  static readonly usersDocumentBucketPath = `${Constants.carcentricBucket}/${Constants.usersProfileBucketPath}/documents`;
 }
