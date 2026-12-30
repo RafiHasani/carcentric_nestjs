@@ -9,6 +9,8 @@ export class Constants {
   static readonly carsBucketPath = 'cars';
   static readonly carcentricBucket = 'carcentric';
 
-  static readonly carsBrandsBucketPath = `${Constants.carcentricBucket}/${Constants.carsBucketPath}/brands`;
-  static readonly usersDocumentBucketPath = `${Constants.carcentricBucket}/${Constants.usersProfileBucketPath}/documents`;
+  static readonly carsBrandsBucketPath = `${Constants.carsBucketPath}/brands`;
+  static readonly usersDocumentBucketPath = `${Constants.usersProfileBucketPath}/documents`;
+
+  static readonly usersProfileImagesBucketPath = `${Constants.usersProfileBucketPath}/images`;
 }

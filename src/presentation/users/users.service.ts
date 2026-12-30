@@ -32,11 +32,11 @@ export class UsersService {
 
   async uploadProfileImage(userId: string, file: any) {
     try {
-      const subFolder = 'profiles/';
-      const targetFileKey = `${subFolder}${file.originalname}`;
+      const subFolder = Constants.usersProfileImagesBucketPath;
+      const targetFileKey = `${subFolder}/${file.originalname}`;
 
       const uploadResponse = await this.storageService.uploadFile(
-        Constants.usersProfileBucket,
+        Constants.carcentricBucket,
         targetFileKey,
         file.buffer,
         file.mimetype,
@@ -49,7 +49,7 @@ export class UsersService {
       }
 
       const imageUrl = await this.storageService.getPresignedUrlByKey({
-        bucket: Constants.usersProfileBucket,
+        bucket: Constants.carcentricBucket,
         fileKey: targetFileKey,
         expiresIn: 604800,
       });
