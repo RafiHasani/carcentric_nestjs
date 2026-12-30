@@ -4,7 +4,7 @@ class UploadFileResponseModel {
   uploadUrl?: string;
   downloadUrl?: string;
   data?: unknown;
-  status?: number;
+  status?: string;
   error?: string;
 
   constructor(data: Partial<UploadFileResponseModel>) {

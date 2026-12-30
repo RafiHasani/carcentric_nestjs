@@ -6,7 +6,7 @@ import { UsersService } from '../users/users.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserEntity } from '../../domain/entities/user.entity';
 import { ConfigService } from '@nestjs/config';
-import { StorageBucketService } from '../storage-bucket/storage-bucket.service';
+import { StorageBucketService } from '../storage.bucket/storage.bucket.service';
 
 @Module({
   imports: [

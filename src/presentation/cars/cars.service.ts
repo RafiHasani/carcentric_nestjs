@@ -144,9 +144,10 @@ export class CarsService {
     return new PaginatedResponseModel(carList, totalCount, page, limit);
   }
 
-  async findFilteredCars(filterDto: FilterCarDto) {
+  async findFilteredCars(filterDto: any): Promise<any> {
     const { brand, model, maxPrice, isAvailable, title, page, limit, sort } =
       filterDto;
+
     const must: any[] = [];
     const filter: any[] = [];
     if (brand) must.push({ match: { brand } });
@@ -171,6 +172,7 @@ export class CarsService {
       limit,
       sort,
     );
+
     return new PaginatedResponseModel(cars, total, page, limit);
   }
 

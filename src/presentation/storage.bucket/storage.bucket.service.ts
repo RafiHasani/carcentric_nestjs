@@ -6,6 +6,8 @@ import {
 import { Injectable } from '@nestjs/common';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { storageBucket } from '../../core/config/storage.client.configuration';
+import { UploadFileItemDto } from './dtos/upload.file.dto';
+import UploadFileResponseModel from '../../domain/models/upload.file.response';
 
 @Injectable()
 export class StorageBucketService {

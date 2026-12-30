@@ -16,13 +16,24 @@ export class UserEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ length: 50 })
+  @Column({
+    type: 'varchar',
+    length: 50,
+  })
   name: string;
 
-  @Column({ nullable: false, length: 25, unique: true })
+  @Column({
+    type: 'varchar',
+    length: 25,
+    nullable: false,
+    unique: true,
+  })
   username: string;
 
-  @Column({ nullable: false })
+  @Column({
+    type: 'varchar',
+    nullable: false,
+  })
   password: string;
 
   @Column({
@@ -32,13 +43,22 @@ export class UserEntity {
   })
   role: Role;
 
-  @Column({ nullable: true })
+  @Column({
+    type: 'varchar',
+    nullable: true,
+  })
   avatar: string | null;
 
-  @Column({ type: 'json', nullable: true })
+  @Column({
+    type: 'json',
+    nullable: true,
+  })
   address: Record<string, any> | null;
 
-  @Column({ nullable: true })
+  @Column({
+    type: 'varchar',
+    nullable: true,
+  })
   phone: string | null;
 
   @CreateDateColumn()

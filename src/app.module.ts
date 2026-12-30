@@ -39,6 +39,7 @@ import { StorageBucketService } from './presentation/storage.bucket/storage.buck
         database: config.get('database.name'),
         entities: [BrandEntity, UserEntity, CarEntity, BookingEntity],
         autoLoadEntities: true,
+        synchronize: true,
         logging: ['query', 'error'],
       }),
     }),
