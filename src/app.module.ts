@@ -1,0 +1,66 @@
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { UsersModule } from './presentation/users/users.module';
+import { AuthModule } from './presentation/auth/auth.module';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { APP_GUARD } from '@nestjs/core';
+import { CarsModule } from './presentation/cars/cars.module';
+import { UserEntity } from './domain/entities/user.entity';
+import { CarEntity } from './domain/entities/car.entity';
+import { BookingEntity } from './domain/entities/booking.entity';
+import { SearchModule } from './presentation/search/search.module';
+import { BrandsModule } from './presentation/brands/brands.module';
+import { AuthGuard } from './core/guards/auth.guard';
+import { AdminGuard } from './core/guards/admin.guard';
+import { BrandEntity } from './domain/entities/brands.entity';
+import elkConfiguration from './core/config/elk.configuration';
+import jwtConfiguration from './core/config/jwt.configuration';
+import dbConfiguration from './core/config/db.configuration';
+import { StorageBucketModule } from './presentation/storage.bucket/storage.bucket.module';
+import { StorageBucketService } from './presentation/storage.bucket/storage.bucket.service';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      load: [dbConfiguration, jwtConfiguration, elkConfiguration],
+    }),
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        type: 'postgres',
+        host: config.get('database.host'),
+        port: config.get('database.port'),
+        username: config.get('database.username'),
+        password: config.get('database.password'),
+        database: config.get('database.name'),
+        entities: [BrandEntity, UserEntity, CarEntity, BookingEntity],
+        autoLoadEntities: true,
+        logging: ['query', 'error'],
+      }),
+    }),
+    AuthModule,
+    UsersModule,
+    CarsModule,
+    SearchModule,
+    BrandsModule,
+    StorageBucketModule,
+  ],
+  controllers: [AppController],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: AdminGuard,
+    },
+    AppService,
+    StorageBucketService,
+  ],
+})
+export class AppModule {}
